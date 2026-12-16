@@ -1,0 +1,19 @@
+{
+  "appId": "com.kinoondoo.app",
+  "appName": "Kinoondoo",
+  "webDir": "www",
+  "server": {
+    "url": "https://kinoondoo.com/",
+    "hostname": "kinoondoo.com",
+    "androidScheme": "https",
+    "allowNavigation": ["kinoondoo.com", "www.kinoondoo.com", "*.supabase.co", "kinescope.io", "*.kinescope.io"]
+  },
+  "android": {
+    "appendUserAgent": "KinoondooApp/1.0",
+    "backgroundColor": "#0b0912",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#0b0912", "showSpinner": false }
+  }
+}
