@@ -733,7 +733,8 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     if (!sb) return [];
     const { data, error } = await sb.from("movies").select("*, episodes(count)").eq("published", true);
     if (error) { console.warn(error.message); return []; }
-    return (data || []).map((m) => ({ ...m, ep_count: m.episodes?.[0]?.count || 0 }));
+    // Android апп дотор 18+ контентыг огт харуулахгүй (Google Play бодлого)
+    return (data || []).map((m) => ({ ...m, ep_count: m.episodes?.[0]?.count || 0 })).filter((m) => !(IS_APP && isAdult(m)));
   }
   async function loadEpisodes(movieId) {
     if (state.episodes.has(movieId)) return state.episodes.get(movieId);
@@ -1107,7 +1108,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
       <span class="pr">${fmt(p.amount)}${p.old_amount ? `<s>${fmt(p.old_amount)}</s>` : ""}</span>
       ${p.description ? `<small>${esc(p.description)}</small>` : ""}</button>`;
   };
-  const adultBlock = (movieId) => adultPlans().length ? `<h3 class="pk-18"><span class="b18">18+</span> Насанд хүрэгчдийн багц</h3>
+  const adultBlock = (movieId) => !IS_APP && adultPlans().length ? `<h3 class="pk-18"><span class="b18">18+</span> Насанд хүрэгчдийн багц</h3>
       <p class="pk-note">Зөвхөн 18+ кинонуудыг үзнэ. Энгийн багцад 18+ кино ордоггүй, 18+ багцад энгийн кино ордоггүй.</p>
       <div class="pk-grid">${adultPlans().map((p) => pkCard(p, movieId)).join("")}</div>` : "";
   const soonNote = PAY ? "" : `<div class="soon-box">Төлбөрийн систем удахгүй нээгдэнэ. Тун удахгүй QPay-ээр төлөөд үзэх боломжтой болно.</div>`;
